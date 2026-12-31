@@ -1,28 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
+import "@fontsource-variable/archivo/wdth.css";
 import "./globals.css";
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap"
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-geist-mono",
-  display: "swap"
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://maazkamal08.github.io"),
   title: {
-    default: "Muhammad Maaz Kamal - AI Security Engineer",
+    default: "Maaz Kamal, AI automation and security engineer",
     template: "%s | Muhammad Maaz Kamal"
   },
   description:
-    "AI Security Engineer, SOC L3 analyst, GenAI automation specialist, and cybersecurity consultant building AI-native cyber defense systems.",
+    "I build AI systems that read, sort and answer your team's repeat work, and security automation that stops attacks. Karachi, working with clients worldwide.",
   keywords: [
     "AI Engineer",
     "Cybersecurity Engineer",
@@ -40,23 +27,23 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://maazkamal08.github.io",
-    title: "Muhammad Maaz Kamal - AI Security Engineer",
+    title: "Maaz Kamal, AI automation and security engineer",
     description:
-      "Portfolio for an AI Security Engineer blending SOC leadership, agentic AI, automation, and cloud-native product engineering.",
+      "AI automation for the repeat work, and security that stops the attacks hiding inside it.",
     siteName: "Muhammad Maaz Kamal Portfolio",
     images: [
       {
         url: "/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Muhammad Maaz Kamal - AI Security Engineer"
+        alt: "Maaz Kamal, AI automation and security engineer"
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Muhammad Maaz Kamal - AI Security Engineer",
-    description: "AI-native cyber defense, SOC automation, RAG, agents, and production n8n systems.",
+    title: "Maaz Kamal, AI automation and security engineer",
+    description: "AI automation for the repeat work, and security that stops the attacks hiding inside it.",
     images: ["/og-image.png"]
   },
   robots: {
@@ -69,8 +56,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  colorScheme: "dark light",
-  themeColor: "#081111"
+  colorScheme: "light",
+  themeColor: "#c9dbf5"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -98,13 +85,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${mono.variable}`}>
+      <body>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
-        <Analytics />
       </body>
     </html>
   );

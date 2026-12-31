@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { AllRepos } from "@/components/AllRepos";
+import { Nav, Footer } from "@/components/Chrome";
 
 export const metadata: Metadata = {
   title: "All Repositories",
@@ -7,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function ReposPage() {
-  return <AllRepos />;
+  return (<div className="plain"><Nav /><main><AllRepos /></main><Footer /></div>);
 }
