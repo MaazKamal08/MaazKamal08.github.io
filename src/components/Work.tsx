@@ -19,7 +19,7 @@ export function Work() {
   const pic = (p: Project) => { const x = extra[p.title]; return x.img ? <img src={`/work/${x.img}.webp`} alt={x.alt} loading="lazy" /> : null; };
   return (
     <section className="work wrap" id="work">
-      <h2>Machines I have already built</h2>
+      <h2>Systems I have already built</h2>
       <div className="big">
         {list.slice(0, 3).map((p, i) => (
           <article key={p.title} className={`w${i}`}>

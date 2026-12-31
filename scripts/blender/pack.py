@@ -1,8 +1,10 @@
-"""PNG renders to WebP. Run from the repo root: python scripts/blender/pack.py RENDERS_DIR  (expects rise/ and stills/ inside)"""
-import sys
-import glob,os
+"""PNG renders to WebP. Run from the repo root: python scripts/blender/pack.py RENDERS_DIR  (expects d/, m/ and s/ inside)"""
+import glob, os, sys
 from PIL import Image
-P='public/';SRC=sys.argv[1]
-for f in sorted(glob.glob(SRC+'/rise/*.png')):
-    m=Image.open(f);n=os.path.basename(f)[:-3]+'webp';m.save(P+'film/d/'+n,quality=74,method=6);m.resize((760,661),Image.LANCZOS).save(P+'film/m/'+n,quality=68,method=6)
-for f in glob.glob(SRC+'/stills/*.png'):Image.open(f).save(P+'machine/'+os.path.basename(f)[:-3]+'webp',quality=82,method=6)
+S = sys.argv[1]
+for k in "dm":
+    os.makedirs(f"public/film/{k}", exist_ok=True)
+    for f in sorted(glob.glob(f"{S}/{k}/*.png")):
+        Image.open(f).convert("RGB").save(f"public/film/{k}/{os.path.basename(f)[:-3]}webp", quality=72, method=6)
+for n, v in dict(auto=420, ai=565, sec=710, ops=855).items():
+    Image.open(f"{S}/s/{v}.png").convert("RGB").save(f"public/device/{n}.webp", quality=82, method=6)

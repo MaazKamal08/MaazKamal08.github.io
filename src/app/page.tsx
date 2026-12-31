@@ -26,7 +26,7 @@ export default function Home() {
         <div className="who">
           <img src="/maaz-profile.jpg" alt="Muhammad Maaz Kamal" width={400} height={400} loading="lazy" />
           <div><h2>One person who does both halves</h2><p className="lead">Most automation people don't think about attackers, and most security people don't build products. I have worked in both for more than four years, so what I hand over is useful and safe to leave running.</p>
-            <div className="row"><a className="btn sun" href="/Maaz_Kamal_AI_Automation_Resume.pdf">AI résumé (PDF)</a><a className="btn line" href="/Maaz_Kamal_Security_Resume.pdf">Security résumé (PDF)</a></div></div>
+            <div className="row"><a className="btn hot" href="/Maaz_Kamal_AI_Automation_Resume.pdf">AI résumé (PDF)</a><a className="btn line" href="/Maaz_Kamal_Security_Resume.pdf">Security résumé (PDF)</a></div></div>
         </div>
         <dl className="jobsl">{jobs.map(([w, c, t]) => <div key={c}><dt>{c}<span>{w}</span></dt><dd>{t}</dd></div>)}</dl>
         <div className="proof">

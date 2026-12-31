@@ -1,6 +1,6 @@
 # Maaz Kamal, AI automation and security engineer
 
-Static Next.js site for GitHub Pages. As you scroll, a pile of unsorted work becomes a machine that sorts it. Then visitors send a job through a live 3D copy of the same machine.
+Static Next.js site for GitHub Pages. A low-key 3D scene plays as you scroll: a device opens into four layers, one per service (Automation, AI, Security, Operations). Then visitors send a job through a live 3D copy of it.
 
 ## Where things are
 
@@ -8,22 +8,25 @@ Static Next.js site for GitHub Pages. As you scroll, a pile of unsorted work bec
 | --- | --- |
 | `src/data/site.ts` | Words for the film, the sample jobs, services, WhatsApp number. **Edit text here.** |
 | `src/data/portfolio.ts` | Profile, case studies, certificates |
-| `src/components/Film.tsx` | The scroll film (61 frames in `public/film/d`, smaller ones for phones in `public/film/m`) |
-| `src/components/machine3d.ts` | The live three.js machine. Its parts list is `public/machine/machine.json` |
+| `src/components/Film.tsx` | The full-screen scroll film (101 frames in `public/film/d`, 76 portrait frames in `public/film/m`) |
+| `src/components/device3d.ts` | The live three.js device. Its parts list is `public/device/parts.json` |
 | `src/components/TryIt.tsx`, `Work.tsx`, `Services.tsx`, `Contact.tsx` | One file per section |
 | `src/app/globals.css` | All styling |
-| `scripts/blender/machine.py` | The Blender model behind the film and the live scene |
+| `scripts/blender/core.py` | The Blender scene behind the film and the live device |
 | `.github/workflows` | Deploys on every push to `main`, and refreshes the repository and Medium lists daily |
 
 ## Rendering the film again
 
 ```bash
 pip install bpy pillow numpy
-OUT=renders/rise python scripts/blender/machine.py 1150 1000 40 61 all
-OUT=renders/stills python scripts/blender/machine.py stills 1200 900 60
+OUT=renders/d python scripts/blender/core.py 1280 720 24 101 all
+OUT=renders/m python scripts/blender/core.py 600 1066 18 76 all
+NOWORD=1 OUT=renders/s python scripts/blender/core.py 1200 900 40 1001 420,565,710,855
 python scripts/blender/pack.py renders
-python scripts/blender/machine.py export public/machine/machine.json
+python scripts/blender/core.py export public/device/parts.json
 ```
+
+`archivo.ttf` is the Archivo typeface (SIL Open Font License), used for the 3D words.
 
 ## Testimonials
 
